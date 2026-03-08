@@ -1,0 +1,215 @@
+@page
+@model OrgHealthInsurancePortal.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5 mb-5 pb-5 pb-md-6 mb-md-6">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-user-plus fa-2x me-3"></i>
+                        <div>
+                            <h4 class="mb-0">Employee Registration</h4>
+                            <small>Create your health insurance account</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <strong>Registration Error!</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+                            @if (ModelState.Values.SelectMany(v => v.Errors).Count() > 0)
+                            {
+                                <div class="mt-2">
+                                    <ul class="mb-0 ps-3">
+                                        @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                                        {
+                                            <li>@error.ErrorMessage</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <form method="post">
+                        <!-- Personal Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-id-card me-2"></i>Personal Information
+                            </h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.FirstName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>First Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.FirstName" class="form-control" placeholder="John" />
+                                        <span asp-validation-for="User.FirstName" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.LastName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Last Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.LastName" class="form-control" placeholder="Doe" />
+                                        <span asp-validation-for="User.LastName" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.Mobile" class="form-label">
+                                            <i class="fas fa-phone me-2"></i>Mobile Number <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.Mobile" class="form-control" placeholder="9876543210" />
+                                        <small class="form-text text-muted">10 digit mobile number</small>
+                                        <span asp-validation-for="User.Mobile" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.Address" class="form-label">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Address <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.Address" class="form-control" placeholder="123 Main Street" />
+                                        <span asp-validation-for="User.Address" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- Work Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-briefcase me-2"></i>Work Information
+                            </h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.EmployeeId" class="form-label">
+                                            <i class="fas fa-id-badge me-2"></i>Employee ID <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.EmployeeId" class="form-control" placeholder="EMP-001" />
+                                        <span asp-validation-for="User.EmployeeId" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="User.Salary" class="form-label">
+                                            <i class="fas fa-rupee-sign me-2"></i>Annual Salary <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="User.Salary" type="number" step="0.01" class="form-control" placeholder="500000" />
+                                        <span asp-validation-for="User.Salary" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- Email Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-envelope me-2"></i>Email Information
+                            </h6>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="User.OfficeEmail" class="form-label">
+                                    <i class="fas fa-building me-2"></i>Office Email <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="User.OfficeEmail" type="email" class="form-control" placeholder="john.doe@company.com" />
+                                <span asp-validation-for="User.OfficeEmail" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="User.PersonalEmail" class="form-label">
+                                    <i class="fas fa-at me-2"></i>Personal Email <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="User.PersonalEmail" type="email" class="form-control" placeholder="john.doe@gmail.com" />
+                                <span asp-validation-for="User.PersonalEmail" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- Security Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-lock me-2"></i>Security Information
+                            </h6>
+                            
+                            <div class="form-group mb-3">
+                                <label asp-for="Password" class="form-label">
+                                    <i class="fas fa-key me-2"></i>Password <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                                <small class="form-text text-muted">Minimum 8 characters recommended</small>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="ConfirmPassword" class="form-label">
+                                    <i class="fas fa-key me-2"></i>Confirm Password <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Re-enter your password" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Note:</strong> Your default health insurance contribution will be 10% of your annual salary.
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                            <i class="fas fa-check-circle me-2"></i>Complete Registration
+                        </button>
+                    </form>
+
+                    <div class="text-center pt-3 border-top">
+                        <p class="mb-0">
+                            Already have an account? 
+                            <a asp-page="/Account/Login" class="text-primary text-decoration-none fw-bold">
+                                <i class="fas fa-sign-in-alt me-1"></i>Login here
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Add form validation feedback
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function (e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            });
+        });
+    </script>
+}

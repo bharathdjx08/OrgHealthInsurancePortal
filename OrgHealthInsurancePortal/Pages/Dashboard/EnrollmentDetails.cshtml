@@ -1,0 +1,127 @@
+@page "{id}"
+@model OrgHealthInsurancePortal.Pages.Dashboard.EnrollmentDetailsModel
+@{
+    ViewData["Title"] = "Enrollment Details";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>Enrollment Details</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-page="/Dashboard/Index" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Plan Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Plan Name:</strong> @Model.Enrollment.Plan.PlanName</p>
+                            <p><strong>Monthly Premium:</strong> ₹@Model.Enrollment.Plan.MonthlyPremium.ToString("F2")</p>
+                            <p><strong>Annual Premium:</strong> ₹@Model.Enrollment.Plan.AnnualPremium.ToString("F2")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Coverage Amount:</strong> ₹@Model.Enrollment.Plan.CoverageAmount</p>
+                            <p><strong>Copay Percentage:</strong> @Model.Enrollment.Plan.CopayPercentage%</p>
+                            <p><strong>Description:</strong> @(Model.Enrollment.Plan.Description ?? "N/A")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Enrollment Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Employee Name:</strong> @Model.Enrollment.User.FirstName @Model.Enrollment.User.LastName</p>
+                            <p><strong>Employee ID:</strong> @Model.Enrollment.User.EmployeeId</p>
+                            <p><strong>Enrollment Date:</strong> @Model.Enrollment.EnrollmentDate.ToString("dd/MM/yyyy")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Effective Date:</strong> @Model.Enrollment.EffectiveDate.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Monthly Contribution:</strong> ₹@Model.Enrollment.EmployeeMonthlyContribution.ToString("F2")</p>
+                            <p>
+                                <strong>Status:</strong>
+                                <span class="badge @(Model.Enrollment.Status == "Active" ? "bg-success" : "bg-warning")">
+                                    @Model.Enrollment.Status
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.Enrollment.EnrollmentDependents.Count > 0)
+            {
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Dependents</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>First Name</th>
+                                        <th>Last Name</th>
+                                        <th>Relationship</th>
+                                        <th>Date of Birth</th>
+                                        <th>Gender</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var enrollmentDependent in Model.Enrollment.EnrollmentDependents)
+                                    {
+                                        <tr>
+                                            <td>@enrollmentDependent.Dependent.FirstName</td>
+                                            <td>@enrollmentDependent.Dependent.LastName</td>
+                                            <td>@enrollmentDependent.Dependent.Relationship</td>
+                                            <td>@enrollmentDependent.Dependent.DateOfBirth.ToString("dd/MM/yyyy")</td>
+                                            <td>@enrollmentDependent.Dependent.Gender</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-header">
+                    <h5>Summary</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Monthly Contribution:</strong><br />
+                        ₹@Model.Enrollment.EmployeeMonthlyContribution.ToString("F2")
+                    </p>
+                    <p>
+                        <strong>Annual Contribution:</strong><br />
+                        ₹@(Model.Enrollment.EmployeeMonthlyContribution * 12).ToString("F2")
+                    </p>
+                    <p>
+                        <strong>Number of Dependents:</strong><br />
+                        @Model.Enrollment.EnrollmentDependents.Count
+                    </p>
+                    <hr />
+                    <p class="text-muted">
+                        <small>Enrollment ID: @Model.Enrollment.EnrollmentId</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
